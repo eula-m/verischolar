@@ -1,0 +1,65 @@
+/* Drag-and-drop requirements, OTP timer, history scroll, suggestions, and form feedback. */
+
+/* Requirement drag-and-drop builder */
+.req-row .req-handle { flex: 0 0 auto; cursor: grab; color: #8a8478; padding: .25rem .1rem; touch-action: none; user-select: none; font-size: 1.15rem; line-height: 1; }
+.req-row .req-handle:hover { color: #7a1f1f; }
+.req-row.dragging { position: fixed; z-index: 1080; margin: 0; background: #fff; border-color: #7a1f1f;
+    box-shadow: 0 12px 28px rgba(0,0,0,.28); transform: scale(1.015); opacity: .97; cursor: grabbing; }
+.req-row.dragging .req-handle { cursor: grabbing; color: #7a1f1f; }
+.req-row.settling { transition: top .16s ease, left .16s ease, box-shadow .16s ease, transform .16s ease; }
+.req-placeholder { margin-bottom: .5rem; border: 2px dashed #7a1f1f; border-radius: 6px; background: rgba(122,31,31,.06); }
+/* ---------- Verification code countdown ---------- */
+.otp-timer { display: flex; align-items: center; justify-content: center; gap: .45rem; margin-top: .6rem; padding: .45rem .75rem; border-radius: var(--radius); background: #f6f1e6; border: 1px solid var(--line); color: #5e4a00; font-size: .92rem; }
+.otp-timer strong { font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.otp-timer-low { background: #fbeaea; border-color: #e3b9b9; color: var(--pup-maroon-dark); }
+.otp-timer-expired { background: #fbeaea; border-color: #e3b9b9; color: var(--pup-maroon-dark); }
+
+/* ---------- History card: 4 records visible, scroll bar on the right ---------- */
+.history-scroll { max-height: 15rem; overflow-y: auto; overflow-x: hidden; padding-right: .5rem; margin-top: .75rem; scrollbar-width: thin; scrollbar-color: #b9b3a6 transparent; }
+.history-scroll .timeline { margin-top: 0; }
+.history-scroll::-webkit-scrollbar { width: 8px; }
+.history-scroll::-webkit-scrollbar-thumb { background: #b9b3a6; border-radius: 4px; }
+.history-scroll::-webkit-scrollbar-track { background: transparent; }
+.history-scroll:focus-visible { outline: 2px solid var(--pup-maroon); outline-offset: 2px; }
+
+/* ---------- Suggestion dropdown (staff search, address fields) ---------- */
+.vs-suggest-wrap { position: relative; }
+.vs-suggest { position: absolute; z-index: 1050; left: 0; right: 0; top: 100%; margin: 2px 0 0; padding: .25rem 0; list-style: none; max-height: 240px; overflow-y: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 22px rgba(0,0,0,.12); }
+.vs-suggest li { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; padding: .4rem .75rem; cursor: pointer; font-size: .92rem; }
+.vs-suggest li.active, .vs-suggest li:hover { background: #f6eeee; }
+.vs-suggest .vs-s-sub { color: var(--muted); white-space: nowrap; }
+.vs-suggest strong { color: var(--pup-maroon-dark); }
+
+/* ---------- Notification with a group chat link ---------- */
+.notif.has-link { cursor: default; }
+.notif-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .3rem; font-size: .8rem; font-weight: 600; }
+.notif-actions a { color: var(--pup-maroon); text-decoration: underline; text-underline-offset: 2px; }
+.notif-actions a:hover { color: var(--pup-maroon-dark); }
+.notif-actions .notif-gc { color: #5e4a00; }
+
+/* ---------- Send Update (staff applicant list) ---------- */
+.upd-preview { margin-top: .5rem; font-size: .85rem; }
+.upd-preview:empty { display: none; }
+.upd-group { border: 1px solid var(--line); border-left: 3px solid #b9b3a6; border-radius: var(--radius); padding: .45rem .7rem; margin-bottom: .45rem; background: #fff; }
+.upd-group.ok { border-left-color: #2f6b3b; }
+.upd-group.miss { border-left-color: var(--pup-maroon); background: #fbf1f1; }
+.upd-group.amb { border-left-color: #b57900; background: #fbf6e8; }
+.upd-group-title { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .2rem; }
+.upd-group ul { margin: 0; padding-left: 1.1rem; max-height: 9rem; overflow-y: auto; }
+.upd-group .sub { color: var(--muted); }
+
+/* ---------- Application form: age check under the birthday ---------- */
+.age-check { margin-top: .35rem; padding: .35rem .6rem; border-radius: var(--radius); font-size: .84rem; border: 1px solid var(--line); background: #f6f1e6; color: #5e4a00; }
+.age-check:empty { display: none; }
+.age-check.ok { background: #eef6ef; border-color: #bcd8c1; color: #1f5a2c; }
+.age-check.bad { background: #fbeaea; border-color: #e3b9b9; color: var(--pup-maroon-dark); }
+
+/* Cards without a photo: same height and layout as photo cards */
+.sch-cover.is-empty {
+    display: flex; justify-content: center; align-items: flex-start; padding-top: 2.5rem;
+    background:
+        repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 2px, transparent 2px 14px),
+        linear-gradient(135deg, var(--pup-maroon-dark), var(--pup-maroon));
+}
+.sch-cover.is-empty i { font-size: 4rem; line-height: 1; color: #e3c565; }
+.sch-card.is-closed .sch-cover.is-empty { filter: grayscale(.85); opacity: .85; }

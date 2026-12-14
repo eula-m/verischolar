@@ -1,0 +1,96 @@
+/* Scholarship photo headers, cover positioning, and image overlays. */
+
+/* =====================================================================
+   Scholarship card: photo behind the top part, frosted glass that fades to white
+   ===================================================================== */
+.sch-top {
+    position: relative; overflow: hidden;
+    margin: -1.15rem -1.25rem .9rem;          /* edge to edge of the card */
+    padding: 1.15rem 1.25rem 0;
+    background: #2a1010;
+}
+.sch-top::before {                             /* the photo (position set per scholarship) */
+    content: ""; position: absolute; inset: 0; z-index: 0;
+    background: var(--card-img) var(--img-pos, 50% 50%) / cover no-repeat;
+    transform: scale(1.03);
+    transition: transform .7s var(--ease);
+}
+.detail-card:hover .sch-top::before { transform: scale(1.09); }
+.sch-top::after {                              /* light veil, fading into the white body */
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(180deg,
+        rgba(255, 255, 255, .30) 0%,
+        rgba(255, 255, 255, .50) 50%,
+        rgba(255, 255, 255, 1) 100%);
+}
+.sch-top-glass {                               /* frosted plate behind the text only */
+    position: relative; z-index: 2;
+    margin: 0 -.35rem; padding: .55rem .6rem .15rem;
+    background: rgba(255, 255, 255, .42);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    border-radius: var(--radius);
+}
+.sch-top-glass .sch-flag.open { color: #1f5a2c; }
+.sch-top-glass .card-title { color: var(--pup-maroon-dark); }
+.sch-top-glass .card-text { color: #222; font-weight: 500; }
+.sch-top-glass .provider { color: #3d3d3d; }
+.sch-top-glass .sch-meta { margin-bottom: 0; border-bottom: 0; }
+.sch-top-glass .sch-meta,
+.sch-top-glass .sch-meta > div + div { border-color: rgba(0, 0, 0, .14); }
+.sch-top-glass .sch-meta dt { color: #444; }
+.sch-top-glass .sch-meta dd { color: #111; }
+
+.detail-card.is-closed .sch-top::before { filter: grayscale(1); opacity: .8; }
+
+@media (max-width: 767.98px) {
+    .sch-top { margin: -.85rem -1rem .8rem; padding: .85rem 1rem 0; }
+}
+
+/* Cover photo position adjuster (staff scholarship form) */
+.cover-frame { width: 100%; max-width: 420px; aspect-ratio: 16 / 9; border-radius: var(--radius); border: 2px dashed var(--pup-maroon); background-size: cover; background-color: #e9e5dc; cursor: grab; touch-action: none; }
+.cover-frame:active { cursor: grabbing; }
+
+/* =====================================================================
+   Scholarship card: the cover photo is shown clearly at the top and fades into white.
+   Only the status + title sit in the fade; description and slots/deadline are on plain white.
+   ===================================================================== */
+.sch-top { margin-bottom: .6rem; contain: paint; }
+.sch-top::before { filter: none; inset: 0 0 3px 0; transform: scale(1.02); transform-origin: center top; }   /* stops 3px short of the bottom: no thin line under the title */
+.detail-card:hover .sch-top::before { transform: scale(1.02); }   /* no hover zoom: it leaked a thin line under the title */
+.detail-card.is-closed .sch-top::before { filter: grayscale(1); opacity: .8; }
+.sch-top::after {
+    background: linear-gradient(180deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0) 50%,
+        rgba(255, 255, 255, .80) 70%,
+        rgba(255, 255, 255, 1) 92%);
+}
+.sch-top-glass {
+    margin: 0; padding: 6rem .1rem .15rem;      /* the space above the status = the clear part of the photo */
+    background: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.sch-top-glass .sch-flag.open { color: #1f5a2c !important; }
+.sch-top-glass .sch-flag.closed { color: #555 !important; }
+.sch-top-glass .card-title { color: var(--pup-maroon-dark); text-shadow: none; margin-bottom: .1rem; }
+.sch-card .card-body > .card-text { color: #444 !important; }
+.sch-card .card-body > .sch-meta { margin-top: .6rem; }
+@media (max-width: 767.98px) {
+    .sch-top-glass { padding-top: 4.5rem; }
+}
+
+/* Add this at the bottom of assets/css/style.css */
+.group-banner { position: relative; }
+.group-banner .gb-delete { position: absolute; top: 12px; right: 12px; }
+
+/* Bagong card markup (.sch-media): dito lang ang puting fade, hindi sa ibang .sch-cover */
+.sch-media { position: relative; overflow: hidden; }
+.sch-media-caption {
+    position: absolute; left: 1.25rem; right: 1.25rem; bottom: .5rem; z-index: 2;
+}
+.sch-media-caption .sch-flag { font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .15rem; }
+.sch-media-caption .sch-flag.open { color: #1f5a2c; }
+.sch-media-caption .sch-flag.closed { color: #666; }
+.sch-media-caption .card-title { color: var(--pup-maroon-dark); font-size: 1.25rem; line-height: 1.25; margin: .1rem 0 0; font-weight: 400; letter-spacing: .005em; }
+.sch-media .sch-cover::after { background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0) 45%, rgba(255, 255, 255, .70) 75%, rgba(255, 255, 255, 1) 100%); }
+.sch-card:hover .sch-media .sch-cover img { transform: none; }

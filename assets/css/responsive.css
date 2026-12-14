@@ -1,0 +1,43 @@
+/* Shared tablet and mobile responsive adjustments. */
+
+/* =====================================================================
+   Responsive
+   ===================================================================== */
+@media (max-width: 991.98px) {
+    .sch-cover { height: 170px; }
+}
+@media (max-width: 767.98px) {
+    body { font-size: .88rem; }
+    main.container { padding-top: 1rem !important; padding-bottom: 1rem !important; }
+    .navbar-pup .brand-pup img { height: 28px; max-height: 28px; }
+    .brand-name { font-size: 1.1rem; }
+    .page-title { font-size: 1.3rem; }
+
+    .hero-strip { padding: .85rem 1rem; margin-bottom: 1rem; }
+    .hero-strip h1 { font-size: 1.2rem; }
+    .hero-strip p { font-size: .84rem; }
+
+    .row.g-4 { --bs-gutter-x: 1rem; --bs-gutter-y: 1rem; }
+    .sch-cover { height: 150px; }
+    .sch-card .card-body { padding: .85rem 1rem; }
+    .sch-card .card-title { font-size: 1.05rem; }
+    .sch-card .provider { font-size: .78rem; margin-bottom: .4rem; }
+    .sch-card .card-text { font-size: .8rem; }
+    .sch-meta { margin: .6rem 0; }
+    .sch-meta dd { font-size: .85rem; }
+    .sch-card .req-list { font-size: .82rem; margin-bottom: .6rem; }
+    .m-cover { height: 130px; }
+
+    .landing { padding: 1rem .75rem; }
+    .landing-card { padding: 1.5rem 1.1rem; border-radius: 16px; }
+    .landing-card img.logo { height: 66px; }
+    .landing-card h1 { font-size: 1.4rem; }
+    .landing-card .campus { font-size: .82rem; margin-bottom: 1.1rem; }
+    .role-btn { padding: 1.2rem .75rem; min-height: 72px; }
+    .role-btn .role-title { font-size: 1.05rem; }
+
+    .auth-card { margin: 1rem auto; padding: 1.25rem; }
+    .stat-card .num, .monitor-card .num { font-size: 1.6rem; }
+    .footer-pup { font-size: .72rem; }
+}
+

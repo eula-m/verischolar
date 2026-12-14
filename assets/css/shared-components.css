@@ -1,0 +1,44 @@
+/* Reusable panels, statistics, tables, and authentication components. */
+
+/* ---------- Generic ---------- */
+.panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.25rem; box-shadow: var(--shadow-sm); }
+.stat-card { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--pup-maroon); border-radius: var(--radius-lg); padding: .9rem 1.1rem; box-shadow: var(--shadow-sm); }
+.stat-card .num { font-family: var(--serif); font-size: 2rem; font-weight: 400; color: var(--pup-maroon-dark); line-height: 1; }
+.stat-card.gold { background: var(--pup-gold-soft); border-color: #e0d2a0; border-top-color: var(--pup-gold); }
+.table { --bs-table-bg: #fff; border-color: var(--line); }
+.table thead th { background: #ece8e1; color: var(--ink); font-weight: 700; border-bottom: 2px solid var(--pup-maroon); white-space: nowrap; font-size: .76rem; text-transform: uppercase; letter-spacing: .06em; }
+.table-responsive { border: 1px solid var(--line); border-radius: var(--radius-lg); background: #fff; }
+
+/* ---------- Auth (student log in / sign up) ---------- */
+/* Student authentication pages */
+.auth-card { max-width: 460px; width: min(100% - 1.5rem, 460px); margin: clamp(1.5rem, 5vh, 3.25rem) auto; padding: clamp(1.5rem, 4vw, 2.35rem); border: 1px solid #e7dfd6; border-top: 4px solid var(--pup-maroon); border-radius: 18px; background: rgba(255,255,255,.98); box-shadow: 0 16px 42px rgba(57,25,20,.10), 0 2px 7px rgba(57,25,20,.05); }
+body.area-student main.container:has(.auth-card) { display: flex; flex-direction: column; justify-content: flex-start; min-height: min(760px, calc(100vh - 150px)); }
+body.area-student:has(.auth-card) { background: radial-gradient(ellipse at 50% 15%, #fff 0, #f7f3ed 48%, #f1ece4 100%); }
+.auth-card .auth-head { margin-bottom: 1.65rem; }
+.auth-card .logo, .auth-head .logo { height: 64px; width: 64px; object-fit: contain; }
+.auth-title { font-size: clamp(1.55rem, 3vw, 1.85rem); margin: .65rem 0 .25rem; letter-spacing: -.02em; }
+.auth-sub { font-size: .92rem; line-height: 1.5; }
+.auth-card .form-label { display: block; color: #302a27; font-size: .88rem; font-weight: 650; margin-bottom: .45rem; }
+.auth-card .form-control, .auth-card .form-select { min-height: 46px; border: 1px solid #d6cec4; border-radius: 10px; background-color: #fff; padding: .65rem .85rem; }
+.auth-card .form-control:focus, .auth-card .form-select:focus { border-color: #8a3035; box-shadow: 0 0 0 4px rgba(122,31,31,.10); }
+.auth-card .mb-3 { margin-bottom: 1.15rem !important; }
+.auth-card .btn-pup { min-height: 47px; border-radius: 10px; font-weight: 700; box-shadow: 0 5px 12px rgba(122,31,31,.14); }
+.auth-card .auth-switch { margin-top: 1.35rem; padding-top: 1.15rem; }
+.auth-card .password-field-wrap { position: relative; display: block; width: 100%; }
+.auth-card .password-field-wrap > .form-control { width: 100%; padding-right: 3.2rem !important; }
+.auth-card .password-toggle-btn { position: absolute !important; top: 50% !important; right: 7px !important; left: auto !important; transform: translateY(-50%) !important; width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 9px; background: transparent; color: #762126; padding: 0; font-size: 1.1rem; line-height: 1; }
+.auth-card .password-toggle-btn:hover, .auth-card .password-toggle-btn:focus-visible { background: #f7eeee; color: #4f1016; outline: 2px solid rgba(118,33,38,.16); outline-offset: 1px; }
+.auth-card .form-text { color: #77706a; font-size: .8rem; }
+.auth-card .alert { border-radius: 10px; }
+.auth-card.auth-wide { max-width: 640px; }
+.auth-head { text-align: center; margin-bottom: 1.25rem; }
+.auth-card .logo, .auth-head .logo { height: 56px; width: auto; }
+.auth-title { font-family: var(--serif); font-weight: 400; font-size: 1.45rem; color: var(--pup-maroon-dark); margin: .5rem 0 .15rem; }
+.auth-sub { color: var(--muted); font-size: .88rem; margin: 0; }
+.auth-group { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: .3rem; margin: .4rem 0 .2rem; }
+.auth-switch { border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 1rem; text-align: center; font-size: .9rem; color: var(--muted); }
+.auth-switch a { font-weight: 600; }
+
+.doc-row { border: 1px solid var(--line); border-radius: var(--radius); padding: .75rem 1rem; background: #fff; }
+.req-label::before { content: "\2022"; color: var(--pup-maroon); margin-right: .45rem; }
+

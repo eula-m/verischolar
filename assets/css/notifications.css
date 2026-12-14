@@ -1,0 +1,43 @@
+/* Notification bell, dropdown, and notification item styles. */
+
+/* =====================================================================
+   Notification bell (navbar dropdown)
+   ===================================================================== */
+.bell-btn { position: relative; display: flex; align-items: center; }
+.bell-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.navbar-pup .bell-btn,
+.navbar-pup .bell-btn:hover,
+.navbar-pup .bell-btn:focus,
+.navbar-pup .bell-btn:active,
+.navbar-pup .bell-btn.show,
+.navbar-pup .nav-item.show > .bell-btn { color: #fff; }
+.navbar-pup .bell-btn svg { stroke: #fff; }
+.navbar-pup .bell-btn::after { display: none; }   /* no default dropdown arrow */
+.bell-badge { position: absolute; top: 1px; right: 0; min-width: 1.05rem; height: 1.05rem; padding: 0 .25rem; border-radius: 999px; background: var(--pup-gold); color: #2b2100; font-size: .65rem; font-weight: 700; line-height: 1.05rem; text-align: center; }
+.bell-menu { width: 380px; max-width: calc(100vw - 1.5rem); padding: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); }
+.bell-head { padding: .6rem 1rem; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); background: #ece8e1; border-bottom: 1px solid var(--line); }
+.bell-scroll { max-height: 400px; overflow-y: auto; background: #fff; }
+.bell-empty { padding: 1.25rem 1rem; text-align: center; color: var(--muted); font-size: .88rem; }
+@media (max-width: 991.98px) { .bell-menu { width: 100%; } }
+
+.notif { display: grid; grid-template-columns: 1fr auto; gap: .15rem .75rem; align-items: baseline; padding: .65rem 1rem; border-bottom: 1px solid #ece9e2; border-left: 3px solid #b9b3a6; text-decoration: none; color: var(--ink); }
+.notif:last-child { border-bottom: 0; }
+.notif:hover { background: #faf8f3; color: var(--ink); }
+.notif.unread { background: #fbf8ec; }
+.notif.unread .notif-msg { font-weight: 500; }
+.notif-tag { font-size: .66rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.notif-date { font-size: .74rem; color: var(--muted); white-space: nowrap; }
+.notif-msg { grid-column: 1 / -1; font-size: .88rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.notif.t-warn { border-left-color: #b57900; } .notif.t-warn .notif-tag { color: #8a5d00; }
+.notif.t-ok { border-left-color: #2f6b3b; } .notif.t-ok .notif-tag { color: #2f6b3b; }
+.notif.t-remind { border-left-color: var(--pup-maroon); } .notif.t-remind .notif-tag { color: var(--pup-maroon); }
+
+/* Icon-only nav links (bell + profile), same size and spacing */
+.navbar-pup .icon-link { display: flex; align-items: center; height: 100%; padding: .5rem .75rem; color: #fff; }
+.navbar-pup .icon-link svg { width: 21px; height: 21px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.navbar-pup .bell-btn { position: relative; }
+.navbar-pup .bell-btn .bell-badge { top: 2px; right: 2px; }
+@media (max-width: 991.98px) {
+    .navbar-pup .icon-link { padding: .6rem .85rem; }
+}
+

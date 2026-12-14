@@ -1,0 +1,118 @@
+/* Global theme, typography, navigation, buttons, and common form styles. */
+
+/* =====================================================================
+   VeriScholar - PUP Scholarship Portal
+   Classic, document-style UI: thin rules, square-ish corners, serif
+   headings in regular weight, no decorative icons, no gradients.
+   ===================================================================== */
+
+:root {
+    --pup-maroon: #7a1f1f;
+    --pup-maroon-dark: #561515;
+    --pup-gold: #c9a227;
+    --pup-gold-soft: #f6f1de;
+    --pup-paper: #f5f3ee;
+    --ink: #222;
+    --muted: #6b6b6b;
+    --line: #d9d5cc;
+    --radius: 6px;
+    --radius-lg: 12px;
+    --shadow-sm: 0 1px 3px rgba(60, 40, 20, .08), 0 1px 2px rgba(60, 40, 20, .05);
+    --shadow-md: 0 8px 22px rgba(86, 21, 21, .14), 0 3px 8px rgba(60, 40, 20, .08);
+    --ease: cubic-bezier(.4, 0, .2, 1);
+    --serif: Georgia, "Times New Roman", serif;
+}
+
+body {
+    background: var(--pup-paper);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    font-size: .94rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+main { flex: 1; }
+
+h1, h2, h3, h4, h5, .page-title, .card-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: .005em;
+}
+
+/* ---------- Navbar & footer ---------- */
+.navbar-pup {
+    background: var(--pup-maroon);
+    border-bottom: 3px solid var(--pup-gold);
+    padding: .4rem 0;
+}
+.navbar-pup .navbar-brand { margin: 0; padding: 0; }
+.brand-pup { display: flex; align-items: center; gap: .7rem; color: #fff; text-decoration: none; }
+.brand-pup:hover, .brand-pup:focus { color: #fff; }
+.brand-pup img { height: 34px; width: auto; }
+.navbar-pup .brand-pup img { height: 34px; max-height: 34px; width: auto; flex: 0 0 auto; }
+.brand-name { font-family: var(--serif); font-size: 1.25rem; font-weight: 400; letter-spacing: .02em; line-height: 1; }
+
+.navbar-pup .nav-link { color: #fff; font-size: .88rem; letter-spacing: .02em; padding: .5rem .85rem; border-radius: 0; border-bottom: 2px solid transparent; }
+.navbar-pup .nav-link:hover { color: #fff; border-bottom-color: rgba(255,255,255,.5); }
+.navbar-pup .nav-link.active { background: transparent; color: #fff; font-weight: 500; border-bottom-color: var(--pup-gold); }
+.navbar-pup .navbar-toggler { border-color: rgba(255,255,255,.5); }
+.navbar-pup .navbar-toggler-icon { filter: invert(1); }
+.nav-count { display: inline-block; margin-left: .35rem; padding: 0 .4rem; background: var(--pup-gold); color: #2b2100; font-size: .7rem; font-weight: 700; border-radius: 2px; line-height: 1.35; }
+
+.footer-pup { background: var(--pup-maroon-dark); color: rgba(255, 247, 230, .82); font-size: .82rem; border-top: 3px solid var(--pup-gold); }
+
+/* ---------- Buttons ---------- */
+.btn { border-radius: var(--radius); font-weight: 500; letter-spacing: .01em; padding: .45rem 1.05rem; transition: background-color .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease), box-shadow .25s var(--ease), transform .25s var(--ease); }
+.btn:hover { box-shadow: 0 3px 10px rgba(86, 21, 21, .18); }
+.btn:active { transform: translateY(1px); box-shadow: none; }
+.btn-sm { padding: .25rem .65rem; font-size: .82rem; }
+.btn-lg { padding: .6rem 1.4rem; font-size: 1rem; }
+.btn-pup { background: var(--pup-maroon); border-color: var(--pup-maroon); color: #fff; }
+.btn-pup:hover, .btn-pup:focus { background: var(--pup-maroon-dark); border-color: var(--pup-maroon-dark); color: #fff; }
+.btn-gold { background: var(--pup-gold); border-color: var(--pup-gold); color: #2b2100; }
+.btn-gold:hover { background: #b38f1f; border-color: #b38f1f; color: #2b2100; }
+.btn-outline-pup { color: var(--pup-maroon); border-color: var(--pup-maroon); background: transparent; }
+.btn-outline-pup:hover { background: var(--pup-maroon); color: #fff; }
+.btn-outline-secondary { border-color: #b5b0a5; color: #444; }
+.btn-outline-secondary:hover { background: #e9e5dc; border-color: #9c9689; color: #222; }
+a { color: var(--pup-maroon); text-underline-offset: 2px; }
+a:hover { color: var(--pup-maroon-dark); }
+
+.page-title {
+    color: var(--ink);
+    font-size: 1.55rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 1.25rem;
+}
+.section-label { font-family: "Segoe UI", system-ui, sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: .6rem; }
+.form-label { font-size: .85rem; font-weight: 500; margin-bottom: .25rem; }
+.form-control, .form-select { border-radius: var(--radius); border-color: #bdb8ae; }
+.form-control:focus, .form-select:focus { border-color: var(--pup-maroon); box-shadow: 0 0 0 2px rgba(122, 31, 31, .15); }
+.badge { border-radius: 2px; font-weight: 600; letter-spacing: .02em; }
+.alert { border-radius: var(--radius); }
+.breadcrumb { font-size: .85rem; }
+
+/* Password visibility control, available on every password field. */
+.password-field-wrap{position:relative;width:100%;}
+.password-field-wrap>input[type="password"],.password-field-wrap>input[type="text"]{padding-right:3rem!important;width:100%;}
+.password-toggle-btn{position:absolute;right:.55rem;top:50%;transform:translateY(-50%);z-index:3;border:0;background:transparent;color:#762126;padding:.35rem .45rem;border-radius:.45rem;line-height:1;font-size:1.05rem;cursor:pointer;}
+.password-toggle-btn:hover,.password-toggle-btn:focus-visible{background:rgba(118,33,38,.09);color:#4f1016;outline:2px solid rgba(118,33,38,.18);outline-offset:1px;}
+
+/* Scroll-to-read privacy notice on student registration. */
+.privacy-consent{border:1px solid #eadbd3;border-radius:18px;padding:1.1rem;background:linear-gradient(145deg,#fffdfb,#fbf5f1);}
+.privacy-consent-heading{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;}
+.privacy-icon{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:13px;background:#f3e5df;color:#741b20;font-size:1.2rem;}
+.privacy-consent-heading h2{font-size:1rem;font-weight:800;color:#501218;margin:0 0 .2rem;}
+.privacy-consent-heading p{font-size:.82rem;color:#746b68;margin:0;}
+.privacy-scroll-box{height:245px;overflow-y:auto;overscroll-behavior:contain;border:1px solid #e6d9d2;border-radius:12px;background:#fff;padding:1rem 1.1rem;line-height:1.65;color:#443c39;scrollbar-color:#9a5558 #f3ece8;scrollbar-width:thin;}
+.privacy-scroll-box h3{font-size:.9rem;font-weight:800;color:#741b20;margin:0 0 .35rem;}
+.privacy-scroll-box p{font-size:.84rem;margin:0 0 .85rem;}
+.privacy-law-note{font-weight:700;color:#5f2428;}
+.privacy-end-marker{display:flex;align-items:center;gap:.45rem;padding:.65rem .75rem;border-radius:9px;background:#f4eee8;color:#6c292d;font-weight:800;font-size:.82rem;}
+.privacy-scroll-hint{font-size:.78rem;color:#8a5b34;margin:.65rem 0;display:flex;align-items:center;gap:.4rem;}
+.privacy-scroll-hint.is-complete{color:#27734b;}
+.privacy-check-row{display:flex;align-items:flex-start;gap:.65rem;padding:.85rem;border:1px solid #e8ded8;border-radius:11px;background:#fff;font-size:.84rem;line-height:1.55;color:#403735;}
+.privacy-check-row input{width:18px;height:18px;flex:0 0 18px;margin-top:.12rem;accent-color:#741b20;}
+#signupForm #createAccountBtn:disabled{opacity:.55;cursor:not-allowed;}

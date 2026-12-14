@@ -1,0 +1,97 @@
+/* Scholarship provider groups, provider tabs, and group layouts. */
+
+/* =====================================================================
+   Provider cards (level 1) and a provider's scholarships (level 2)
+   ===================================================================== */
+/* level 1: tall photo cards that fill the screen */
+.group-card .sch-cover { height: 200px; }
+@media (min-width: 768px) {
+    .group-card { display: flex; flex-direction: column; min-height: max(360px, calc(100vh - 360px)); }
+    .group-card .sch-cover { flex: 1 1 auto; height: auto; min-height: 240px; }
+    .group-card .card-body { flex: 0 0 auto; }
+}
+
+/* level 2: shown on the same screen instead of a popup */
+.group-view { animation: groupIn .35s var(--ease); }
+@keyframes groupIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.group-banner {
+    position: relative; display: flex; align-items: flex-end; height: 190px; margin-bottom: 1.5rem;
+    border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm);
+    background: var(--pup-maroon-dark) center / cover no-repeat;
+}
+.group-banner::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(86, 21, 21, .05) 20%, rgba(40, 8, 8, .8) 100%); }
+.group-banner .gb-text { position: relative; padding: 1.1rem 1.4rem; color: #fff; }
+.group-banner h2 { margin: 0 0 .15rem; font-size: 1.6rem; color: #fff; }
+.group-banner p { margin: 0; font-size: .88rem; opacity: .92; }
+
+/* a scholarship card inside a provider: text card, the bar slides up from its bottom edge */
+.detail-card { cursor: default; padding-bottom: 0; }
+/* bottom padding leaves room for the hover bar so it never covers "View full details" */
+.sch-card.detail-card .card-body { padding: .5rem 1.25rem 2.9rem; }
+/* fixed-size blocks so every card is the same size in every provider tab */
+.detail-card .card-body > .card-text { min-height: 3em; }
+.detail-card .req-list { min-height: 4.5em; }
+.detail-card .card-body > .card-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Touch screens have no hover */
+@media (hover: none) {
+    .group-card .sch-overlay { opacity: 1; transform: none; height: 2rem; }
+    .sch-card:hover { transform: none; box-shadow: var(--shadow-sm); }
+    .sch-card:hover .sch-cover img { transform: none; }
+    .detail-card { padding-bottom: 0; }
+    .sch-card.detail-card .card-body { padding-bottom: 1rem; }
+    .detail-card .sch-overlay { display: none; }
+    .detail-card .see-more {
+        align-self: stretch; text-align: center; text-decoration: none;
+        background: var(--pup-maroon); color: #fff; border-radius: var(--radius);
+        padding: .55rem 1rem; margin-top: .25rem; font-size: .82rem; font-weight: 600; letter-spacing: .04em;
+    }
+    .detail-card .see-more:hover { background: var(--pup-maroon-dark); color: #fff; }
+    .detail-card.is-closed .see-more { background: #555; }
+}
+@media (max-width: 767.98px) {
+    .group-banner { height: 140px; margin-bottom: 1rem; }
+    .group-banner h2 { font-size: 1.25rem; }
+    .group-banner .gb-text { padding: .85rem 1rem; }
+}
+
+/* =====================================================================
+   Side tabs (one per provider) next to a provider's scholarships
+   ===================================================================== */
+.group-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.group-main { min-width: 0; }
+.group-tabs {
+    position: sticky; top: 84px; padding: .6rem;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+}
+.gt-label { padding: .3rem .7rem .5rem; font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.group-tab {
+    display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+    padding: .65rem .8rem; margin-bottom: .2rem; border-left: 3px solid transparent; border-radius: var(--radius);
+    color: var(--ink); text-decoration: none; font-size: .88rem; line-height: 1.3;
+    transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+}
+.group-tab:last-child { margin-bottom: 0; }
+.group-tab:hover { background: var(--pup-gold-soft); color: var(--pup-maroon-dark); }
+.group-tab.active { background: var(--pup-maroon); border-left-color: var(--pup-gold); color: #fff; font-weight: 600; }
+.gt-count { flex: 0 0 auto; min-width: 1.5rem; padding: .05rem .45rem; border-radius: 999px; background: #ece8e1; color: var(--ink); font-size: .72rem; font-weight: 700; text-align: center; }
+.group-tab.active .gt-count { background: var(--pup-gold); color: #2b2100; }
+
+/* tablet / phone: the tabs become a row on top that scrolls sideways */
+@media (max-width: 991.98px) {
+    .group-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .group-tabs { position: static; display: flex; gap: .4rem; overflow-x: auto; padding: .5rem; -webkit-overflow-scrolling: touch; }
+    .gt-label { display: none; }
+    .group-tab { flex: 0 0 auto; margin: 0; white-space: nowrap; border-left: 0; border-bottom: 3px solid transparent; }
+    .group-tab.active { border-bottom-color: var(--pup-gold); }
+}
+
+/* tabs with a small photo of the provider */
+.group-layout { min-height: max(420px, calc(100vh - 380px)); }
+.group-tab { justify-content: flex-start; gap: .7rem; }
+.gt-thumb { flex: 0 0 auto; width: 44px; height: 44px; border-radius: var(--radius); object-fit: cover; background: var(--pup-maroon-dark); }
+.gt-name { flex: 1 1 auto; min-width: 0; }
+.gt-count { margin-left: auto; }
+.group-tab.active .gt-thumb { box-shadow: 0 0 0 2px var(--pup-gold); }
+@media (max-width: 991.98px) { .gt-thumb { display: none; } .group-layout { min-height: 0; } }
+
